@@ -13,7 +13,80 @@ function Heart() {
   </g>;
 }
 
+// Only watch the part of the viewport occupied by the small computer.
+function watchControls(button) {
+  const covered = new Set();
+  const corner = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) covered.add(entry.target);
+      else covered.delete(entry.target);
+    }
+    button.toggleAttribute('data-aside', covered.size > 0);
+  }, {
+    rootMargin: `${-button.offsetTop}px 0px 0px ${-button.offsetLeft}px`,
+  });
+  document.querySelectorAll('.service summary span, #tiempo input, #consulta textarea, main .primary, footer a')
+    .forEach(control => corner.observe(control));
+  return corner;
+}
+
+function useFloatingComputer(home) {
+  useEffect(() => {
+    const slot = home.current;
+    const button = slot.querySelector('button');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let flight;
+    let controls;
+    let initialized = false;
+
+    function updateCorner() {
+      controls?.disconnect();
+      if (button.hasAttribute('data-floating')) {
+        controls = watchControls(button);
+      } else {
+        button.removeAttribute('data-aside');
+      }
+    }
+
+    // Observe the reserved space, since the button itself stays in view once fixed.
+    const observer = new IntersectionObserver(([entry]) => {
+      const { bottom, height } = entry.boundingClientRect;
+      const floating = button.hasAttribute('data-floating');
+      // Different thresholds keep small scroll reversals from retriggering the trip.
+      const shouldFloat = bottom < height * (floating ? .35 : .15);
+      const animate = initialized && !reduced.matches && bottom > -height;
+      initialized = true;
+      if (floating === shouldFloat) return;
+
+      const from = button.getBoundingClientRect();
+      flight?.cancel();
+      button.toggleAttribute('data-floating', shouldFloat);
+      updateCorner();
+      if (!animate) return;
+
+      const to = button.getBoundingClientRect();
+      const dx = from.left + from.width / 2 - to.left - to.width / 2;
+      const dy = from.top + from.height / 2 - to.top - to.height / 2;
+      const scale = from.width / to.width;
+      flight = button.animate([
+        { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
+        { transform: 'none' },
+      ], { duration: 460, easing: 'cubic-bezier(.22,.78,.24,1)' });
+    }, { threshold: [0, .15, .35, 1] });
+    observer.observe(slot);
+    window.addEventListener('resize', updateCorner);
+    return () => {
+      window.removeEventListener('resize', updateCorner);
+      controls?.disconnect();
+      observer.disconnect();
+      flight?.cancel();
+    };
+  }, [home]);
+}
+
 export default function Computer() {
+  const home = useRef(null);
+  useFloatingComputer(home);
   const canvas = useRef(null);
   const scene = useRef(null);
   const eyes = useRef(null);
@@ -105,37 +178,39 @@ export default function Computer() {
     }
   }
 
-  return <button type="button" className="computer" data-renderer={renderer} aria-label="Saludar a la compu"
-    onPointerEnter={event => { if (event.pointerType === 'mouse') greet(event); }}
-    onPointerDown={event => scene.current?.beginDrag(event)}
-    onPointerMove={lookAt}
-    onPointerUp={event => scene.current?.endDrag(event)}
-    onPointerCancel={event => scene.current?.endDrag(event)}
-    onLostPointerCapture={event => scene.current?.endDrag(event)}
-    onPointerLeave={event => {
-      if (event.pointerType !== 'mouse') return;
-      scene.current?.reset();
-      eyes.current?.removeAttribute('transform');
-    }}
-    onClick={greet}>
-    <Image priority fetchPriority="high" src={renderer === 'pixel' ? '/escritorio.png' : '/compu.webp'}
-      width={1402} height={1122} alt="" unoptimized={renderer !== 'pixel'}
-      onLoad={() => { if (renderer === 'pixel') setReady(true); }}
-      sizes="(max-width: 760px) 85vw, (max-width: 1340px) 42vw, 540px" />
-    <canvas ref={canvas} aria-hidden="true" />
-    {ready && renderer === 'pixel' && <svg aria-hidden="true" onAnimationEnd={rest} viewBox="0 0 1402 1122" fill="#fc6701">
-      {/* The screen uses the illustration's intrinsic coordinates and tilt. */}
-      <g transform="rotate(2.6 717 321)">
-        <path fill="#282529" d="M621 260h192v123H621z"/>
-        <g ref={eyes}>
-          <g className={expression}>
-            <path className="eye" d="M637 278h36v86h-36z"/>
-            <path className="eye right-eye" d="M762 278h36v86h-36z"/>
-            <path className="wink" d="M805 280h-22v12h-21v14h-17v30h17v14h21v12h22v-25h-17v-10h-18v-12h18v-10h17z"/>
+  return <div className="computer-home" ref={home}>
+    <button type="button" className="computer" data-renderer={renderer} aria-label="Saludar a la compu"
+      onPointerEnter={event => { if (event.pointerType === 'mouse') greet(event); }}
+      onPointerDown={event => scene.current?.beginDrag(event)}
+      onPointerMove={lookAt}
+      onPointerUp={event => scene.current?.endDrag(event)}
+      onPointerCancel={event => scene.current?.endDrag(event)}
+      onLostPointerCapture={event => scene.current?.endDrag(event)}
+      onPointerLeave={event => {
+        if (event.pointerType !== 'mouse') return;
+        scene.current?.reset();
+        eyes.current?.removeAttribute('transform');
+      }}
+      onClick={greet}>
+      <Image priority fetchPriority="high" src={renderer === 'pixel' ? '/escritorio.png' : '/compu.webp'}
+        width={1402} height={1122} alt="" unoptimized={renderer !== 'pixel'}
+        onLoad={() => { if (renderer === 'pixel') setReady(true); }}
+        sizes="(max-width: 760px) 85vw, (max-width: 1340px) 42vw, 540px" />
+      <canvas ref={canvas} aria-hidden="true" />
+      {ready && renderer === 'pixel' && <svg aria-hidden="true" onAnimationEnd={rest} viewBox="0 0 1402 1122" fill="#fc6701">
+        {/* The screen uses the illustration's intrinsic coordinates and tilt. */}
+        <g transform="rotate(2.6 717 321)">
+          <path fill="#282529" d="M621 260h192v123H621z"/>
+          <g ref={eyes}>
+            <g className={expression}>
+              <path className="eye" d="M637 278h36v86h-36z"/>
+              <path className="eye right-eye" d="M762 278h36v86h-36z"/>
+              <path className="wink" d="M805 280h-22v12h-21v14h-17v30h17v14h21v12h22v-25h-17v-10h-18v-12h18v-10h17z"/>
+            </g>
           </g>
         </g>
-      </g>
-      {expression === 'greeting' && <Heart />}
-    </svg>}
-  </button>;
+        {expression === 'greeting' && <Heart />}
+      </svg>}
+    </button>
+  </div>;
 }

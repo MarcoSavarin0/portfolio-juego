@@ -2,7 +2,7 @@ import Main from './main';
 import Computer from './computer';
 import Navigation from './navigation';
 import ContactButton from './contact-button';
-import { SaleDemo, TimeCalculator, GuidedConsultation } from './service-tools';
+import { TimeCalculator, GuidedConsultation } from './service-tools';
 import { Applications, Arrow, Automation, Browser, Chat, Connection } from './icons';
 import { experience } from './experience';
 import { email, github, linkedin } from './profile';
@@ -19,7 +19,6 @@ function Header() {
     <Brand />
     <Navigation>
       <a href="#servicios">Servicios</a>
-      <a href="#demo">Demo</a>
       <a href="#experiencia">Experiencia</a>
     </Navigation>
     <a aria-label="Contacto" className="contact-link" href="#contacto"><Chat /> Contacto</a>
@@ -118,7 +117,6 @@ export default function Home() {
     <Main>
       <Hero />
       <Services />
-      <SaleDemo />
       <Experience />
       <GuidedConsultation />
     </Main>

@@ -126,9 +126,13 @@ export function createScene(canvas, context) {
   function size() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    renderer.setSize(w,h,false);
-    request();
+    // Keep the tiny screen sharp and repaint before the resized canvas is composited.
+    const ratio = w <= 140 ? 2 : Math.min(2, window.devicePixelRatio || 1);
+    renderer.setDrawingBufferSize(w, h, ratio);
+    if (visible && !document.hidden) {
+      cancelAnimationFrame(frame);
+      render(performance.now());
+    }
   }
 
   function beginDrag(event) {
@@ -211,8 +215,6 @@ export function createScene(canvas, context) {
   }
 
   size();
-  cancelAnimationFrame(frame);
-  render(performance.now());
   const resize = new ResizeObserver(size);
   resize.observe(canvas);
   reduced.addEventListener('change', reset);

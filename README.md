@@ -9,10 +9,11 @@ Usá `npm ci` y `npm run dev` para abrir el proyecto en http://localhost:3000. P
 ## Contenido
 
 - La portada y la descripción de los servicios están en `app/page.jsx`. La identidad visual se documenta en [DESIGN.md](DESIGN.md).
-- La demo de Casa Mate, la calculadora de tiempo y la consulta guiada están en `app/service-tools.jsx`. La demo trabaja con seis unidades ficticias. La calculadora usa 20 días de trabajo por mes. Las opciones y los borradores se conservan en memoria mientras la página siga abierta.
+- La calculadora de tiempo y la consulta guiada están en `app/service-tools.jsx`. La calculadora usa 20 días de trabajo por mes. Las opciones y los borradores se conservan en memoria mientras la página siga abierta.
 - `app/contact-button.jsx` prepara enlaces de WhatsApp con un borrador opcional. El visitante elige si envía el mensaje desde WhatsApp.
 - La trayectoria se edita en `app/experience.js` y los enlaces en `app/profile.js`. La primera experiencia corresponde al trabajo actual.
 - La mascota se carga desde `app/computer.jsx`. El modelo, la pantalla y las animaciones de Three.js están en `app/mascot/`. Tocá la compu para saludarla, el mate para ver el vapor o las teclas para verlas en pantalla. También podés saludar con Enter o la barra espaciadora cuando el botón tiene el foco.
+- Al pasar la compu, la misma escena se reduce y queda en la esquina inferior derecha. El espacio de la portada mantiene su tamaño para que el contenido siga en su lugar.
 - En pantallas táctiles, arrastrá hacia los costados para girar la compu. Con el giro iniciado también podés inclinarla. Al soltar vuelve al centro. La preferencia de movimiento reducido desactiva el giro.
 - La primera imagen en `public/compu.webp` es una captura transparente de la escena en reposo. Si el navegador no tiene WebGL 2 se usa la versión en pixel art. Podés probarla en `/?vista=pixel`.
 - El escritorio anterior quedó fuera de las rutas públicas en `app/_escritorio/`. La dirección anterior redirige al inicio.
