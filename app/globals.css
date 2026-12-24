@@ -130,6 +130,12 @@ button, input { font: inherit; }
 .split, .invitation { padding-block: clamp(60px, 6vw, 96px); }
 .split { display: grid; grid-template-columns: 36% 64%; }
 #servicios { padding-top: clamp(44px, 4.5vw, 76px); border-top: 1px solid var(--line); }
+.consult-link {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  margin-top: 12px; font-weight: 650; font-size: 1.05rem;
+}
+.consult-link span { font-size: 1.3em; }
+.consult-link:hover { text-decoration: underline; text-underline-offset: .25em; }
 .service { border-bottom: 1px solid var(--line); }
 .service summary {
   display: flex; align-items: center; gap: clamp(16px, 1.75vw, 26px);
@@ -146,7 +152,7 @@ button, input { font: inherit; }
 .service summary span::after { transform: rotate(90deg); }
 .service[open] summary span::after { transform: rotate(0); opacity: 0; }
 .service summary:hover span { color: #c74a00; }
-.service p {
+.service-body > p {
   padding: 0 8% 26px calc(36px + clamp(16px, 1.75vw, 26px)); max-width: 68ch;
 }
 #experiencia { border-top: 1px solid var(--line); }
@@ -209,7 +215,9 @@ button, input { font: inherit; }
   .computer { width: min(88%, 390px); }
   .split { grid-template-columns: 1fr; gap: 34px; }
   .service summary { padding-block: 22px; }
-  .service p { padding-left: 0; }
+  .service-body > p { padding-left: 0; }
+  #servicios.split { gap: 16px; }
+  .consult-link { margin-top: 5px; }
   .invitation { flex-direction: column; align-items: flex-start; }
   .credits { gap: 18px; flex-wrap: wrap; }
   .credits .brand { width: 100%; }
@@ -225,7 +233,7 @@ button, input { font: inherit; }
   .hero-actions { font-size: .94rem; gap: 18px; }
   .site .primary { font-size: .94rem; padding: 12px 14px; gap: 9px; }
   .service summary { font-size: 1.16rem; gap: 12px; }
-  .service svg { width: 30px; height: 30px; }
+  .service summary svg { width: 30px; height: 30px; }
   .service summary span { width: 18px; height: 18px; }
   .career li { grid-template-columns: 1fr; }
 }

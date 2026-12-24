@@ -1,0 +1,140 @@
+.feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7%;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(60px, 6vw, 96px);
+}
+.feature h2 { font-size: clamp(3rem, 5.3vw, 4.9rem); line-height: 1; letter-spacing: -.046em; text-wrap: balance; }
+.period {
+  display: inline-block; color: transparent; vertical-align: baseline; overflow: hidden;
+  width: .136em; height: .136em; background: var(--accent); margin-left: .05em;
+}
+.lead { margin-top: 22px; font-size: clamp(1.125rem, 1.55vw, 1.375rem); max-width: 24em; text-wrap: pretty; }
+.actions { display: flex; align-items: center; gap: 25px; margin-top: 30px; }
+.actions button { display: inline-flex; align-items: center; color: inherit; cursor: pointer; }
+.actions button:first-child { justify-content: center; min-width: 12.75em; }
+.actions button[aria-disabled="true"] { background: #ebe8de; box-shadow: none; transform: none; cursor: default; }
+.reset { border: 0; background: transparent; font-size: 1rem; font-weight: 660; min-height: 44px; padding: 0; }
+.followup { min-height: 48px; margin-top: 12px; display: flex; align-items: center; }
+.feature small, .calc small { display: block; font-size: .95rem; color: var(--gray); line-height: 1.45; }
+.link { display: inline-flex; align-items: center; gap: 9px; font-size: 1rem; font-weight: 660; min-height: 44px; }
+.link span:first-child, .reset:hover { text-decoration: underline; text-underline-offset: .25em; }
+.link:hover { color: #a23c00; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* The ticket and its orange mate belong to the fictional shop. */
+.printer { width: min(92%, 424px); margin: 10px auto 14px; position: relative; }
+.printer::before {
+  content: ''; background: var(--ink); height: 19px; border-radius: 10px;
+  position: absolute; top: -8px; left: -4%; right: -4%;
+}
+.ticket {
+  position: relative; background: white; padding: 32px 8%;
+  box-shadow: 0 10px 22px #311f0c12, 0 1px 4px #311f0c12; line-height: 1.3;
+}
+.ticket::after {
+  content: ''; position: absolute; top: calc(100% - 1px); left: 0; right: 0; height: 11px;
+  background: linear-gradient(-45deg, transparent 50%, white 51%) 0 0 / 20px 100%,
+    linear-gradient(45deg, transparent 50%, white 51%) 0 0 / 20px 100%;
+}
+.ticket h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 820; letter-spacing: -.05em; }
+.mono { font: 600 .8125rem/1.4 Consolas, monospace; letter-spacing: .055em; text-transform: uppercase; }
+.product {
+  display: flex; align-items: center; gap: 16px; margin: 22px 0 10px;
+  padding: 19px 0; border-block: 1.5px dashed #a69d8e; color: var(--gray); font-size: 1rem;
+}
+.product svg { width: 65px; height: 72px; flex: none; }
+.product strong { display: block; font-size: 1.3rem; color: var(--ink); }
+.counts { margin: 0; }
+.counts div { padding: 11px 0; font-weight: 560; }
+.counts dd { margin: 0; font: 700 1.0625rem Consolas, monospace; }
+.barcode {
+  height: 31px; width: 65%; margin: 22px auto 12px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 5px, var(--ink) 5px 6px,
+    transparent 6px 9px, var(--ink) 9px 14px, transparent 14px 16px, var(--ink) 16px 17px, transparent 17px 18px);
+}
+.receipt { font: .875rem/1.3 Consolas, monospace; text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .counts dd { animation: tick .42s var(--ease-out) both; }
+  .counts div:nth-child(2) dd { animation-delay: 105ms; }
+  .counts div:nth-child(3) dd { animation-delay: 210ms; }
+  @keyframes tick {
+    from { opacity: .35; transform: translateY(6px); color: #a23c00; }
+    45% { color: #a23c00; }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* The calculator lives inside the automation service. */
+.calc { container-type: inline-size; padding: 0 7px 34px calc(36px + clamp(16px, 1.75vw, 26px)); }
+.calc h3 { margin-bottom: 6px; }
+.measure { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 7%; margin-block: 24px; }
+.control + .control { margin-top: 12px; }
+.control label { font-weight: 570; }
+.control strong { font-size: 1.35rem; }
+.control input { display: block; width: 100%; margin: 0; height: 38px; accent-color: var(--accent); cursor: pointer; }
+.display {
+  background: #24211f; color: #fff5e3; padding: 23px 8%; border-radius: 23px; border: 7px solid #e0c7a6;
+  box-shadow: inset 0 0 0 3px #0c0b09, 0 4px 0 #9e876b; font-size: .95rem;
+}
+.display output {
+  display: block; margin: 10px 0; color: var(--accent); font-weight: 710; line-height: 1.1;
+  font-size: clamp(2rem, 5.8cqw, 3.1rem); font-variant-numeric: tabular-nums; letter-spacing: -.035em;
+}
+.calc small { margin: 0 0 18px; max-width: 55ch; }
+@container (max-width: 565px) {
+  .measure { grid-template-columns: 1fr; gap: 18px; }
+  .display { padding: 16px 22px; }
+  .display output { font-size: min(11.8cqw, 2.4rem); margin-block: 6px; }
+}
+
+/* Guided WhatsApp drafts */
+.choices { margin-top: 28px; border-bottom: 1px solid var(--line); }
+.choices label {
+  display: flex; gap: 14px; align-items: center; padding: 16px 2px; border-top: 1px solid var(--line);
+  font-weight: 540; font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.28; cursor: pointer;
+}
+.choices label:has(:checked) { font-weight: 710; }
+.choices input { margin: 0; width: 19px; height: 19px; flex: none; accent-color: var(--accent); cursor: pointer; }
+.answer h3 { font-size: clamp(1.65rem, 2.5vw, 2.3rem); line-height: 1.1; letter-spacing: -.04em; }
+.answer p { margin: 14px 0 24px; }
+.answer label { font-weight: 660; }
+.answer textarea {
+  display: block; padding: 14px 16px; resize: vertical; width: 100%; min-height: 7.5em;
+  font: inherit; line-height: 1.45; color: inherit; background: white;
+  border-radius: 8px; border: 1.5px solid var(--ink); margin: 8px 0 18px;
+}
+.answer small { margin-top: 17px; }
+.answer textarea:focus-visible, .choices input:focus-visible, .control input:focus-visible {
+  outline: 3px solid var(--ink); outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .feature { gap: 5%; }
+  .ticket { padding: 26px 6%; }
+  .actions { gap: 18px; }
+}
+@media (max-width: 760px) {
+  .feature { grid-template-columns: 1fr; gap: 34px; }
+  .feature h2 { font-size: clamp(2.6rem, 11.8vw, 3.7rem); }
+  .lead { margin-top: 16px; }
+  .calc { padding-inline: 5px; }
+  .actions { margin-top: 22px; }
+  .actions button:first-child { min-width: 11.6em; }
+  .answer { align-self: start; }
+  .choices { margin-top: 20px; }
+  .product { margin: 14px 0 5px; padding: 12px 0; }
+  .product svg { width: 52px; height: 58px; }
+  .counts div { padding-block: 9px; }
+  .barcode { margin-top: 15px; }
+}
+@media (max-width: 380px) {
+  .actions { gap: 13px; }
+  .ticket { padding: 20px 5%; }
+  .product { gap: 8px; font-size: .9rem; }
+  .product strong { font-size: 1.15rem; }
+  .counts, .reset { font-size: .95rem; }
+  .control label { font-size: 1rem; }
+}

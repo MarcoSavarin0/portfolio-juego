@@ -20,11 +20,16 @@ Se descartó centrar la oferta sobre un listado de tecnologías. Un comercio nec
 [contacto] [servicios]
 ---------------------------------------------------
 [Servicios]                   [opciones desplegables]
+[Ayudame a elegir]            [calculadora en Automatizaciones]
+[Una venta, tres tareas]      [ticket de Casa Mate]
 [Experiencia]                 [historial y fechas]
+[¿Qué querés resolver?]       [solución y mensaje editable]
 [Invitación a escribir]       [WhatsApp y correo]
 ```
 
 La trayectoria muestra el empleo actual y la experiencia en Gaucho Digital. El contacto es directo por WhatsApp o correo.
+
+La tienda ficticia Casa Mate usa el mate de la portada para mostrar cómo se conectan los pedidos, el inventario y los avisos. El ticket muestra los tres cambios en orden. La calculadora usa los colores del monitor para destacar el tiempo mensual dedicado a la tarea. La consulta guiada permite elegir un problema cotidiano y adaptar el mensaje antes de abrir WhatsApp.
 
 ## Movimiento
 
@@ -40,6 +45,7 @@ La portada guía la mirada hacia la oferta y después hacia el contacto. Las lis
 | Teclado | Tocar una tecla | Se hunde y aparece su carácter en el monitor | 150 ms de recorrido y 650 ms en pantalla |
 | Servicios y empleos | Primera entrada en pantalla de cada fila | Opacidad y desplazamiento vertical de 14 px | 420 ms, con 55 ms entre filas simultáneas |
 | Detalle del servicio | Abrir o cerrar | Altura del contenido, opacidad y giro del signo | 260 ms al abrir y 200 ms al cerrar |
+| Ticket | Simular una compra o reiniciar | Los contadores resaltan en orden | 420 ms, con 105 ms entre valores |
 | Menú móvil | Abrir o cerrar | Despliegue desde la esquina del botón | 180 ms |
 
 

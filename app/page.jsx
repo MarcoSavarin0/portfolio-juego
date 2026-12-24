@@ -1,9 +1,11 @@
 import Main from './main';
 import Computer from './computer';
 import Navigation from './navigation';
+import ContactButton from './contact-button';
+import { SaleDemo, TimeCalculator, GuidedConsultation } from './service-tools';
 import { Applications, Arrow, Automation, Browser, Chat, Connection } from './icons';
 import { experience } from './experience';
-import { email, github, linkedin, whatsapp } from './profile';
+import { email, github, linkedin } from './profile';
 
 function Brand() {
   return <a className="brand" href="#inicio">
@@ -17,16 +19,11 @@ function Header() {
     <Brand />
     <Navigation>
       <a href="#servicios">Servicios</a>
+      <a href="#demo">Demo</a>
       <a href="#experiencia">Experiencia</a>
     </Navigation>
     <a aria-label="Contacto" className="contact-link" href="#contacto"><Chat /> Contacto</a>
   </header>;
-}
-
-function ContactButton({ children }) {
-  return <a className="primary" href={whatsapp} target="_blank" rel="noopener noreferrer">
-    <span>{children}</span><Arrow /><span className="sr-only"> (nueva pestaña)</span>
-  </a>;
 }
 
 function Hero() {
@@ -48,16 +45,19 @@ function Hero() {
   </section>;
 }
 
-function Service({ icon, title, children }) {
+function Service({ icon, title, children, tool }) {
   return <details className="service" data-reveal="">
     <summary>{icon}{title}<span aria-hidden="true" /></summary>
-    <div className="service-body"><p>{children}</p></div>
+    <div className="service-body"><p>{children}</p>{tool}</div>
   </details>;
 }
 
 function Services() {
   return <section className="split wrap" id="servicios">
-    <h2>Servicios</h2>
+    <div>
+      <h2>Servicios</h2>
+      <a className="consult-link" href="#consulta">Ayudame a elegir <span aria-hidden="true">↓</span></a>
+    </div>
     <div>
       <Service title="Sitios web y tiendas online" icon={<Browser />}>
         Desde una página para presentar tus servicios y recibir consultas hasta una tienda con catálogo, carrito y pagos online.
@@ -65,7 +65,7 @@ function Services() {
       <Service title="Aplicaciones y sistemas internos" icon={<Applications />}>
         Desarrollo aplicaciones para que tu equipo pueda gestionar turnos, pedidos o stock en un solo lugar, con permisos para cada persona.
       </Service>
-      <Service title="Automatizaciones y bots" icon={<Automation />}>
+      <Service title="Automatizaciones y bots" icon={<Automation />} tool={<TimeCalculator />}>
         Automatizo tareas que hoy hacés a mano, como pasar datos de un formulario a una planilla o responder consultas frecuentes por WhatsApp.
       </Service>
       <Service title="APIs e integraciones" icon={<Connection />}>
@@ -118,7 +118,9 @@ export default function Home() {
     <Main>
       <Hero />
       <Services />
+      <SaleDemo />
       <Experience />
+      <GuidedConsultation />
     </Main>
     <Footer />
   </div>;
