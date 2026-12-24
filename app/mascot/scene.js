@@ -22,14 +22,14 @@ export function createScene(canvas, context) {
   const rim = new THREE.DirectionalLight(0xffeedb, 1.65);
   rim.position.set(1.6, 2, -5);
   scene.add(sun, rim);
-  const { screen, keys, letters, cup } = buildModel(scene);
+  const { screen, desk, keys, letters, cup } = buildModel(scene);
   const vapor = new THREE.MeshBasicMaterial({ color: 0xab7b52, transparent: true, depthWrite: false });
   const wisps = [0, 1, 2].map(i =>
     tube(cup, vapor, [[0,0,0],[-.038,.14,0],[.032,.32,0],[0,.49,0]], .019));
   const glint = [[0,2],[2,2],[2,0],[3,0],[3,2],[5,2],[5,3],[3,3],[3,5],[2,5],[2,3],[0,3]];
-  const spark = pixelShape(scene, glint, 0xff6800, .082,-2.46,3.17,.04);
-  pixelShape(scene, glint, 0xff6800, .064,2.92,2.19,-.89);
-  const heart = pixelShape(scene, [
+  const spark = pixelShape(desk, glint, 0xff6800, .082,-2.46,3.17,.04);
+  pixelShape(desk, glint, 0xff6800, .064,2.92,2.19,-.89);
+  const heart = pixelShape(desk, [
     [0,5],[1,5],[1,6],[3,6],[3,5],[4,5],[4,6],[6,6],[6,5],[7,5],[7,3],[6,3],
     [6,2],[5,2],[5,1],[4,1],[4,0],[3,0],[3,1],[2,1],[2,2],[1,2],[1,3],[0,3],
   ], 0xff5c00,.1,-2.36,3,.15);
@@ -42,8 +42,9 @@ export function createScene(canvas, context) {
   let x = 0, y = 0, last = 0, frame = 0, timer;
   let drag = null, returnTimer, suppressClick = false;
   let visible = true;
+  let floating = false, message = '';
   let action = 'blink', started = performance.now(), pressed = -1;
-  const durations = { blink: 830, greet: 1050, mate: 1350, key: 650 };
+  const durations = { blink: 830, greet: 1050, mate: 1350, key: 650, grin: 650 };
 
   function request() {
     if (!frame && visible && !document.hidden) frame = requestAnimationFrame(render);
@@ -73,8 +74,8 @@ export function createScene(canvas, context) {
     const settle = (a,b) => Math.abs(a - b) < .002 ? b : a + (b - a) * smooth;
     x = reduced.matches ? 0 : settle(x, pointer.x);
     y = reduced.matches ? 0 : settle(y, pointer.y);
-    const angle = .38 - .21 * x;
-    const tilt = .305 + .083 * y;
+    const angle = floating ? .15 - .115 * x : .38 - .21 * x;
+    const tilt = floating ? .12 + .06 * y : .305 + .083 * y;
     camera.position.setFromSphericalCoords(14, Math.PI / 2 - tilt, angle).add(target);
     camera.lookAt(target);
 
@@ -84,7 +85,8 @@ export function createScene(canvas, context) {
     const beat = Math.min(1, age / duration);
     const still = reduced.matches;
     const sipping = active && action === 'mate';
-    heart.visible = active && action === 'greet';
+    const greeting = active && action === 'greet';
+    heart.visible = !floating && greeting;
     spark.visible = !heart.visible;
     if (heart.visible) {
       heart.position.y = still ? 3.55 : 3.06 + beat * .8;
@@ -106,10 +108,11 @@ export function createScene(canvas, context) {
       if (!active) pressed = -1;
     }
     let expression = 'smile';
-    if (sipping) expression = 'happy';
-    if (heart.visible && age < 530) expression = 'wink';
+    if (sipping || (active && action === 'grin')) expression = 'happy';
+    if (greeting && age < 530) expression = 'wink';
     if (!still && active && action === 'blink' && age >= 700) expression = 'blink';
-    screen.draw(Math.round(THREE.MathUtils.clamp(x, -1, 1) * 6), -Math.round(y * 4), expression, letters[pressed]);
+    screen.draw(Math.round(THREE.MathUtils.clamp(x, -1, 1) * 6), -Math.round(y * 4), expression,
+      letters[pressed], floating ? message : '');
     renderer.render(scene, camera);
 
     // Keep the canvas asleep between discrete changes, including the first blink.
@@ -126,6 +129,20 @@ export function createScene(canvas, context) {
   function size() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
+    const compact = canvas.parentElement.hasAttribute('data-floating');
+    if (compact !== floating) {
+      floating = compact;
+      desk.visible = !floating;
+      if (floating) target.set(.18, 1.9, -.6);
+      else target.set(.08, 1.695, .18);
+      camera.right = floating ? 2.18 : 3.65;
+      camera.top = floating ? 2.18 : 2.92;
+      camera.left = -camera.right;
+      camera.bottom = -camera.top;
+      camera.updateProjectionMatrix();
+      play('blink');
+      reset();
+    }
     // Keep the tiny screen sharp and repaint before the resized canvas is composited.
     const ratio = w <= 140 ? 2 : Math.min(2, window.devicePixelRatio || 1);
     renderer.setDrawingBufferSize(w, h, ratio);
@@ -187,9 +204,10 @@ export function createScene(canvas, context) {
     play('greet');
   }
 
-  function activate(event) {
+  function activate(event, nextMessage) {
     // Some browsers synthesize a click after releasing a captured pointer.
     if (event.detail && suppressClick) return;
+    if (floating) return nextMessage();
     if (event.detail) {
       const rect = canvas.getBoundingClientRect();
       ray.setFromCamera({
@@ -221,6 +239,12 @@ export function createScene(canvas, context) {
 
   return {
     aim, beginDrag, endDrag, reset, greet, activate, visibility,
+    setMessage(text) {
+      if (message === text) return;
+      message = text;
+      if (floating && !text && !reduced.matches) play('grin');
+      else request();
+    },
     dispose() {
       clearTimeout(returnTimer);
       clearTimeout(timer);

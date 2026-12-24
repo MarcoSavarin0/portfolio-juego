@@ -3,11 +3,11 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { box, enamel, group, mesh, shadow, shell, steel, texture, tube } from './shapes';
 import { display } from './display';
 
-function computer(scene, colors) {
+function computer(scene, desk, colors) {
   const { cream, beige, trim, dark, orange } = colors;
   const body = group(scene, .18, 0, -.35);
-  shadow(body, .08, -.15, 3.6, 2.82, 18, .45);
-  shadow(body, 0, -.24, 3.12, 2.3, 12, .7);
+  shadow(desk, body.position.x + .08, body.position.z - .15, 3.6, 2.82, 18, .45);
+  shadow(desk, body.position.x, body.position.z - .24, 3.12, 2.3, 12, .7);
   box(body, trim, 3.15, .24, 2.25, .08, 0, .14, -.33);
   box(body, beige, 3.29, .19, 2.32, .065, 0, .225, -.33);
 
@@ -175,8 +175,9 @@ export function buildModel(scene) {
     cream: enamel(0xffedce), beige: enamel(0xe0c7a6), trim: enamel(0xb4a084),
     dark: enamel(0x392e29), orange: enamel(0xff6408),
   };
-  const screen = computer(scene, colors);
-  const cup = mate(scene);
-  mouse(scene, colors);
-  return { screen, cup, ...keyboard(scene, colors) };
+  const desk = group(scene, 0, 0, 0);
+  const screen = computer(scene, desk, colors);
+  const cup = mate(desk);
+  mouse(desk, colors);
+  return { screen, desk, cup, ...keyboard(desk, colors) };
 }

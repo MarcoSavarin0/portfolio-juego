@@ -91,7 +91,8 @@ button, input { font: inherit; }
   display: block; position: relative; width: 100%; touch-action: manipulation;
 }
 .computer[data-floating] {
-  position: fixed; z-index: 3; width: clamp(88px, max(7vw - 11px, 50vw - 622px), 132px);
+  position: fixed; z-index: 3; width: clamp(96px, max(7vw - 11px, 50vw - 622px), 124px);
+  aspect-ratio: 1;
   right: max(10px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
   filter: drop-shadow(0 4px 4px rgb(43 28 7 / 15%));
 }
@@ -107,6 +108,8 @@ button, input { font: inherit; }
 .computer[data-renderer="three"] img { opacity: 0; pointer-events: none; }
 .computer[data-renderer="three"] canvas { opacity: 1; }
 .computer svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.computer .pixel-monitor, .computer[data-floating] img, .computer[data-floating] svg:not(.pixel-monitor) { display: none; }
+.computer[data-floating] .pixel-monitor { display: block; }
 .computer .eye, .pixel-heart { transform-box: fill-box; transform-origin: center; }
 .computer .wink { opacity: 0; }
 .greeting .right-eye { animation: close-eye .65s steps(1); }
@@ -225,7 +228,7 @@ button, input { font: inherit; }
   .intro p { max-width: 25em; }
   .computer-home { width: min(88%, 390px); }
   .computer[data-floating] {
-    width: clamp(76px, 21vw, 92px);
+    width: clamp(84px, 23vw, 96px);
     right: max(6px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom));
   }
   .split { grid-template-columns: 1fr; gap: 34px; }

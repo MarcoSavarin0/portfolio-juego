@@ -27,6 +27,26 @@ function glass(ctx, width, height) {
   ctx.fill();
 }
 
+function writeMessage(ctx, text) {
+  const lines = text.split('\n');
+  const longest = Math.max(...lines.map(line => line.length));
+  const size = Math.min(lines.length === 1 ? 210 : 178, Math.floor(853 / longest));
+  ctx.save();
+  ctx.font = 'bold ' + size + 'px monospace';
+  ctx.fillStyle = '#ff923b';
+  ctx.strokeStyle = ctx.fillStyle;
+  ctx.lineWidth = 4;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.shadowBlur = 12;
+  lines.forEach((line, index) => {
+    const y = 248 + (index - (lines.length - 1) / 2) * 166;
+    ctx.strokeText(line, 320, y, 530);
+    ctx.fillText(line, 320, y, 530);
+  });
+  ctx.restore();
+}
+
 export function display(parent) {
   const surface = texture(640, 480, glass);
   const map = texture(640, 480, () => {});
@@ -39,15 +59,17 @@ export function display(parent) {
   ]), new THREE.MeshBasicMaterial({ map }), 0, 2.36, 1.015);
 
   let last;
-  function draw(x, y, expression, key) {
-    const state = [x, y, expression, key].join(':');
+  function draw(x, y, expression, key, message) {
+    const state = message || [x, y, expression, key].join(':');
     if (last === state) return;
     last = state;
     ctx.drawImage(surface.image, 0, 0);
     ctx.fillStyle = '#ff741a';
     ctx.shadowColor = '#ff510069';
     ctx.shadowBlur = 20;
-    if (key) {
+    if (message) {
+      writeMessage(ctx, message);
+    } else if (key) {
       ctx.font = 'bold ' + (key.length > 1 ? 120 : 250) + 'px monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import useMessages from './mascot/use-messages';
 
 function Heart() {
   return <g transform="translate(68 130) scale(11)">
@@ -13,8 +14,25 @@ function Heart() {
   </g>;
 }
 
+function PixelMonitor({ message }) {
+  const lines = message.split('\n');
+  return <svg className="pixel-monitor" aria-hidden="true" viewBox="0 0 100 100">
+    <path fill="#211e1c" d="M9 4h82v5h5v80h-6v6H10v-6H4V9h5z" />
+    <path fill="#b69a7d" d="M9 10h82v74h-7v6H16v-6H9z" />
+    <path fill="#ffedce" d="M9 9h78v71H9z" />
+    <rect fill="#232024" x="14" y="14" width="68" height="53" rx="7" />
+    <path fill="#423732" d="M50 72h27v4H50z" />
+    <g fill="#ff801e">
+      <path d="M17 71h6v6h-6z" />
+      {message ? lines.map((line, index) => <text key={index} x="48" y={46 + (index - (lines.length - 1) / 2) * 18}
+        fontFamily="monospace" fontWeight="bold" textAnchor="middle" fontSize="16">{line}</text>)
+        : <path d="M37 25h6v12h-6zm16 0h6v12h-6zM28 43h6v5h-6zm6 5h6v5h-6zm6 5h16v5H40zm16-5h6v5h-6zm6-5h6v5h-6z" />}
+    </g>
+  </svg>;
+}
+
 // Only watch the part of the viewport occupied by the small computer.
-function watchControls(button) {
+function watchControls(button, setActive) {
   const covered = new Set();
   const corner = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -22,6 +40,7 @@ function watchControls(button) {
       else covered.delete(entry.target);
     }
     button.toggleAttribute('data-aside', covered.size > 0);
+    setActive(covered.size === 0);
   }, {
     rootMargin: `${-button.offsetTop}px 0px 0px ${-button.offsetLeft}px`,
   });
@@ -31,6 +50,7 @@ function watchControls(button) {
 }
 
 function useFloatingComputer(home) {
+  const [active, setActive] = useState(false);
   useEffect(() => {
     const slot = home.current;
     const button = slot.querySelector('button');
@@ -42,8 +62,9 @@ function useFloatingComputer(home) {
     function updateCorner() {
       controls?.disconnect();
       if (button.hasAttribute('data-floating')) {
-        controls = watchControls(button);
+        controls = watchControls(button, setActive);
       } else {
+        setActive(false);
         button.removeAttribute('data-aside');
       }
     }
@@ -67,7 +88,8 @@ function useFloatingComputer(home) {
       const to = button.getBoundingClientRect();
       const dx = from.left + from.width / 2 - to.left - to.width / 2;
       const dy = from.top + from.height / 2 - to.top - to.height / 2;
-      const scale = from.width / to.width;
+      // The monitor occupies about three fifths of the original composition.
+      const scale = from.width / to.width * (shouldFloat ? .6 : 1 / .6);
       flight = button.animate([
         { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
         { transform: 'none' },
@@ -82,11 +104,13 @@ function useFloatingComputer(home) {
       flight?.cancel();
     };
   }, [home]);
+  return active;
 }
 
 export default function Computer() {
   const home = useRef(null);
-  useFloatingComputer(home);
+  const active = useFloatingComputer(home);
+  const { message, nextMessage } = useMessages(active);
   const canvas = useRef(null);
   const scene = useRef(null);
   const eyes = useRef(null);
@@ -94,6 +118,10 @@ export default function Computer() {
   const [ready, setReady] = useState(false);
   const [expression, setExpression] = useState('blink');
   const pendingGreeting = useRef(false);
+
+  useEffect(() => {
+    scene.current?.setMessage(message);
+  }, [message, renderer]);
 
   useEffect(() => {
     const element = canvas.current;
@@ -164,8 +192,12 @@ export default function Computer() {
 
   function greet(event) {
     if (scene.current) {
-      if (event.type === 'click') scene.current.activate(event);
+      if (event.type === 'click') scene.current.activate(event, nextMessage);
       else scene.current.greet();
+      return;
+    }
+    if (active) {
+      if (event.type === 'click') nextMessage();
       return;
     }
     if (renderer === 'poster') pendingGreeting.current = true;
@@ -179,7 +211,9 @@ export default function Computer() {
   }
 
   return <div className="computer-home" ref={home}>
-    <button type="button" className="computer" data-renderer={renderer} aria-label="Saludar a la compu"
+    <button type="button" className="computer" data-renderer={renderer}
+      aria-label={active ? 'Mostrar otra frase en la compu' : 'Saludar a la compu'}
+      aria-description={message ? message.replace('\n', ' ') : undefined}
       onPointerEnter={event => { if (event.pointerType === 'mouse') greet(event); }}
       onPointerDown={event => scene.current?.beginDrag(event)}
       onPointerMove={lookAt}
@@ -197,6 +231,7 @@ export default function Computer() {
         onLoad={() => { if (renderer === 'pixel') setReady(true); }}
         sizes="(max-width: 760px) 85vw, (max-width: 1340px) 42vw, 540px" />
       <canvas ref={canvas} aria-hidden="true" />
+      {renderer !== 'three' && <PixelMonitor message={message} />}
       {ready && renderer === 'pixel' && <svg aria-hidden="true" onAnimationEnd={rest} viewBox="0 0 1402 1122" fill="#fc6701">
         {/* The screen uses the illustration's intrinsic coordinates and tilt. */}
         <g transform="rotate(2.6 717 321)">

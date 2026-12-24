@@ -30,7 +30,7 @@ La trayectoria muestra el empleo actual y la experiencia en Gaucho Digital. El c
 
 La calculadora usa los colores del monitor para destacar el tiempo mensual dedicado a la tarea. La consulta guiada permite elegir un problema cotidiano y adaptar el mensaje antes de abrir WhatsApp.
 
-La compu conserva su lugar en la cuadrícula mientras flota. Si la esquina coincide con un control de los servicios, el campo de mensaje o un enlace de contacto, se oculta temporalmente para dejarlo libre.
+La portada conserva su espacio mientras el monitor flota solo. La cámara se acerca al vidrio para que la cara y las frases de hasta dos líneas se lean en pantallas chicas. Si la esquina coincide con un control de los servicios, el campo de mensaje o un enlace de contacto, el monitor se oculta temporalmente para dejarlo libre.
 
 ## Movimiento
 
@@ -47,6 +47,7 @@ La portada guía la mirada hacia la oferta y después hacia el contacto. Las lis
 | Servicios y empleos | Primera entrada en pantalla de cada fila | Opacidad y desplazamiento vertical de 14 px | 420 ms, con 55 ms entre filas simultáneas |
 | Detalle del servicio | Abrir o cerrar | Altura del contenido, opacidad y giro del signo | 260 ms al abrir y 200 ms al cerrar |
 | Compu flotante | Al pasar la mascota o volver a la portada | Cambia de escala entre su lugar original y la esquina inferior derecha | 460 ms, inmediato con movimiento reducido |
+| Frases del monitor | Al tocarlo o tras una pausa | La frase naranja da paso a la sonrisa | 3,4 s por frase y entre 5 y 8,5 s de pausa. Con movimiento reducido solo se activa al tocar o por teclado |
 | Menú móvil | Abrir o cerrar | Despliegue desde la esquina del botón | 180 ms |
 
 
