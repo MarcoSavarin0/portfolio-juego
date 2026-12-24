@@ -38,7 +38,7 @@
 .choices { margin-top: 28px; border-bottom: 1px solid var(--line); }
 .choices label {
   display: flex; gap: 14px; align-items: center; padding: 16px 2px; border-top: 1px solid var(--line);
-  font-weight: 540; font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.28; cursor: pointer;
+  font-weight: 540; font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.28; cursor: pointer; text-wrap: balance;
 }
 .choices label:has(:checked) { font-weight: 710; }
 .choices input { margin: 0; width: 19px; height: 19px; flex: none; accent-color: var(--accent); cursor: pointer; }
@@ -59,12 +59,15 @@
   .feature { gap: 5%; }
 }
 @media (max-width: 760px) {
-  .feature { grid-template-columns: 1fr; gap: 34px; }
+  .feature { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .feature h2 { font-size: clamp(2.6rem, 11.8vw, 3.7rem); }
   .lead { margin-top: 16px; }
   .calc { padding-inline: 5px; }
   .answer { align-self: start; }
   .choices { margin-top: 20px; }
+}
+@media (max-width: 480px) {
+  .answer textarea { min-height: 10.5em; }
 }
 @media (max-width: 380px) {
   .control label { font-size: 1rem; }

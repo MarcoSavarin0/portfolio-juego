@@ -30,7 +30,7 @@ La trayectoria muestra el empleo actual y la experiencia en Gaucho Digital. El c
 
 La calculadora usa los colores del monitor para destacar el tiempo mensual dedicado a la tarea. La consulta guiada permite elegir un problema cotidiano y adaptar el mensaje antes de abrir WhatsApp.
 
-La portada conserva su espacio mientras el monitor flota solo. La cámara se acerca al vidrio para que la cara y las frases de hasta dos líneas se lean en pantallas chicas. Si la esquina coincide con un control de los servicios, el campo de mensaje o un enlace de contacto, el monitor se oculta temporalmente para dejarlo libre.
+La portada conserva su espacio mientras el monitor flota solo. La cámara se acerca al vidrio para que la cara y las frases de hasta dos líneas se lean en pantallas chicas. La consulta y el pie de página reservan espacio a la derecha para que el monitor se mantenga visible sin tapar el mensaje ni los enlaces. Solo se oculta temporalmente si coincide con un control de los servicios.
 
 ## Movimiento
 

@@ -44,7 +44,7 @@ function watchControls(button, setActive) {
   }, {
     rootMargin: `${-button.offsetTop}px 0px 0px ${-button.offsetLeft}px`,
   });
-  document.querySelectorAll('.service summary span, #tiempo input, #consulta textarea, main .primary, footer a')
+  document.querySelectorAll('.service summary span, #tiempo input, #tiempo .primary')
     .forEach(control => corner.observe(control));
   return corner;
 }
